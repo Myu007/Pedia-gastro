@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GastroMastery | Chronic Gastroduodenitis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --accent: #8b5cf6;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Ambient Background Glow */
+        .ambient-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.15), transparent 25%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+
+        /* Flashcard Flip Animation */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="ambient-glow"></div>
+
+    <nav class="fixed w-full z-50 glass-card border-b border-slate-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-dna text-indigo-400 text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight text-white">Gastro<span class="text-indigo-400">Mastery</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#intro" class="hover:text-indigo-400 px-3 py-2 rounded-md text-sm font-medium transition">Overview</a>
+                        <a href="#etiology" class="hover:text-indigo-400 px-3 py-2 rounded-md text-sm font-medium transition">Causes</a>
+                        <a href="#symptoms" class="hover:text-indigo-400 px-3 py-2 rounded-md text-sm font-medium transition">Clinical</a>
+                        <a href="#treatment" class="hover:text-indigo-400 px-3 py-2 rounded-md text-sm font-medium transition">Treatment</a>
+                        <a href="#active-recall" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-full text-sm font-medium transition shadow-lg shadow-indigo-500/30">Start Quiz</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 animate-pulse">
+                Chronic Gastroduodenitis
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-300">
+                A systematic, interactive guide to CGD in children. Master the etiology, pathogenesis, and treatment protocols.
+            </p>
+            <div class="mt-10 flex justify-center gap-4">
+                <a href="#intro" class="px-8 py-3 rounded-full bg-white text-indigo-900 font-bold hover:bg-slate-200 transition shadow-lg">Start Learning</a>
+                <a href="#active-recall" class="px-8 py-3 rounded-full glass-card text-white font-bold hover:bg-white/10 transition border border-white/20">Active Recall</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 pb-24">
+
+        <section id="intro" class="reveal">
+            <div class="flex flex-col md:flex-row gap-10 items-center">
+                <div class="flex-1">
+                    <h2 class="text-3xl font-bold text-white mb-6 border-l-4 border-indigo-500 pl-4">Definition & Stats</h2>
+                    <p class="text-lg text-slate-300 mb-6 leading-relaxed">
+                        [span_0](start_span)Chronic gastroduodenitis (CGD) is a chronic, recidivating, inflammatory-dystrophic defeat of the mucous membrane of the stomach and duodenum[span_0](end_span). It is disposed to progressing.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass-card p-6 rounded-2xl text-center">
+                            <div class="text-4xl font-bold text-pink-400 mb-2">65%</div>
+                            [span_1](start_span)<div class="text-sm text-slate-400">Of pediatric GI pathology[span_1](end_span)</div>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl text-center">
+                            <div class="text-4xl font-bold text-indigo-400 mb-2">85%</div>
+                            [span_2](start_span)<div class="text-sm text-slate-400">Combined disease (Stomach + Duodenum)[span_2](end_span)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-pink-500 rounded-2xl blur opacity-25 group-hover:opacity-75 transition duration-1000"></div>
+                    <div class="relative glass-card p-2 rounded-2xl">
+                         <div class="bg-slate-800 rounded-xl h-64 flex items-center justify-center flex-col gap-3 overflow-hidden relative">
+                            <img src="https://placehold.co/600x400/1e293b/a5b4fc?text=Anatomy+of+Stomach+%26+Duodenum" alt="Anatomy" class="absolute inset-0 w-full h-full object-cover opacity-50">
+                            <i class="fa-solid fa-image text-4xl text-white z-10"></i>
+                            <span class="text-slate-200 font-medium z-10">Visualizing the Antrum & Bulb</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="etiology" class="reveal">
+            <h2 class="text-3xl font-bold text-white mb-8 text-center">Etiology: The Root Causes</h2>
+            
+            <div class="glass-card rounded-3xl overflow-hidden p-1">
+                <div class="flex border-b border-slate-700/50">
+                    <button onclick="switchTab('exogenic')" id="btn-exogenic" class="flex-1 py-4 text-center font-semibold text-indigo-400 border-b-2 border-indigo-400 bg-white/5 transition">Exogenic (External)</button>
+                    <button onclick="switchTab('endogenic')" id="btn-endogenic" class="flex-1 py-4 text-center font-semibold text-slate-400 hover:text-white transition">Endogenic (Internal)</button>
+                </div>
+
+                <div class="p-8 min-h-[300px]">
+                    <div id="tab-exogenic" class="tab-content block animate-fadeIn">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-xl font-bold text-pink-400 mb-4"><i class="fa-solid fa-bacteria mr-2"></i>Helicobacter Pylori (Hp)</h3>
+                                <p class="text-slate-300 mb-4">The main factor (85% of cases). [span_3](start_span)A spiral gram-negative stick with affinity to the antral epithelium[span_3](end_span).</p>
+                                <ul class="space-y-2 text-sm text-slate-400">
+                                    [span_4](start_span)<li><i class="fa-solid fa-check text-green-400 mr-2"></i>Transmission: Fecal-oral or family[span_4](end_span)</li>
+                                    [span_5](start_span)<li><i class="fa-solid fa-check text-green-400 mr-2"></i>Mechanism: Urease production splits urea -> Ammonia (Alkaline)[span_5](end_span)</li>
+                                </ul>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="bg-slate-800/50 p-4 rounded-xl border-l-4 border-yellow-500">
+                                    <h4 class="font-bold text-white">Alimentary Factors</h4>
+                                    [span_6](start_span)<p class="text-sm text-slate-400">Irregular food, dry food, spicy/fatty food, fast food[span_6](end_span).</p>
+                                </div>
+                                <div class="bg-slate-800/50 p-4 rounded-xl border-l-4 border-red-500">
+                                    <h4 class="font-bold text-white">Meds & Habits</h4>
+                                    [span_7](start_span)<p class="text-sm text-slate-400">NSAIDs (Aspirin), Steroids, Antibiotics, Smoking[span_7](end_span).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-endogenic" class="tab-content hidden animate-fadeIn">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-xl font-bold text-blue-400 mb-4"><i class="fa-solid fa-shield-virus mr-2"></i>Autoimmune (Type A)</h3>
+                                <p class="text-slate-300 mb-4">Rare in children (1-3%). [span_8](start_span)Antibodies attack facing (parietal) cells[span_8](end_span).</p>
+                                <div class="bg-blue-900/30 p-4 rounded-lg">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-blue-300">Key Feature</span>
+                                    [span_9](start_span)<p class="text-sm text-slate-300 mt-1">Leads to fast atrophy without active inflammation[span_9](end_span).</p>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-orange-400 mb-4"><i class="fa-solid fa-arrow-right-arrow-left mr-2"></i>Reflux (Type C)</h3>
+                                <p class="text-slate-300 mb-4">Duodenal-Gastric Reflux (DGR). [span_10](start_span)Caused by increased pressure in the duodenum[span_10](end_span).</p>
+                                <h3 class="text-xl font-bold text-purple-400 mb-4 mt-6"><i class="fa-solid fa-heart-pulse mr-2"></i>Systemic Disease</h3>
+                                [span_11](start_span)<p class="text-slate-300 text-sm">Diabetes Type 1, Renal Failure, Autoimmune Thyroiditis[span_11](end_span).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="symptoms" class="reveal">
+            <h2 class="text-3xl font-bold text-white mb-8 border-l-4 border-pink-500 pl-4">Clinical Picture: Two Main Types</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass-card p-6 rounded-3xl hover:border-pink-500/50 transition duration-300 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                        <i class="fa-solid fa-fire text-9xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Ulcer-Shaped</h3>
+                    <span class="inline-block px-3 py-1 bg-pink-500/20 text-pink-300 rounded-full text-xs font-bold mb-6">Hp-Associated</span>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="bg-pink-500/20 p-2 rounded-lg mr-3"><i class="fa-solid fa-clock text-pink-400"></i></div>
+                            <div>
+                                <strong class="block text-white">Pain Timing</strong>
+                                [span_12](start_span)<span class="text-slate-400 text-sm">Empty stomach, night, or 1.5-2 hrs after food[span_12](end_span).</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-pink-500/20 p-2 rounded-lg mr-3"><i class="fa-solid fa-utensils text-pink-400"></i></div>
+                            <div>
+                                <strong class="block text-white">Relation to Food</strong>
+                                [span_13](start_span)<span class="text-slate-400 text-sm">Pain <u>disappears</u> after eating[span_13](end_span).</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-pink-500/20 p-2 rounded-lg mr-3"><i class="fa-solid fa-magnifying-glass text-pink-400"></i></div>
+                            <div>
+                                <strong class="block text-white">Endoscopy</strong>
+                                <span class="text-slate-400 text-sm">Antroduodenitis (Antrum + Bulb). [span_14](start_span)Edema & Hyperemia[span_14](end_span).</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl hover:border-indigo-500/50 transition duration-300 relative overflow-hidden group">
+                     <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                        <i class="fa-solid fa-weight-hanging text-9xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Gastritis-Shaped</h3>
+                    <span class="inline-block px-3 py-1 bg-indigo-500/20 text-indigo-300 rounded-full text-xs font-bold mb-6">Autoimmune / Long Hp</span>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="bg-indigo-500/20 p-2 rounded-lg mr-3"><i class="fa-solid fa-clock text-indigo-400"></i></div>
+                            <div>
+                                <strong class="block text-white">Pain Timing</strong>
+                                <span class="text-slate-400 text-sm">Early pain. [span_15](start_span)Immediate or soon after meals[span_15](end_span).</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-indigo-500/20 p-2 rounded-lg mr-3"><i class="fa-solid fa-utensils text-indigo-400"></i></div>
+                            <div>
+                                <strong class="block text-white">Dyspepsia</strong>
+                                <span class="text-slate-400 text-sm">Feeling of weight/overflow. [span_16](start_span)Low appetite[span_16](end_span).</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-indigo-500/20 p-2 rounded-lg mr-3"><i class="fa-solid fa-magnifying-glass text-indigo-400"></i></div>
+                            <div>
+                                <strong class="block text-white">Endoscopy</strong>
+                                <span class="text-slate-400 text-sm">Damage to Stomach Body or Pangastritis. [span_17](start_span)Atrophy possible[span_17](end_span).</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="treatment" class="reveal">
+             <h2 class="text-3xl font-bold text-white mb-8 text-center">Treatment Protocols</h2>
+             
+             <div class="space-y-4">
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-4 text-left font-bold text-lg flex justify-between items-center bg-white/5 hover:bg-white/10 transition">
+                        <span><i class="fa-solid fa-apple-whole mr-3 text-green-400"></i>Dietary Therapy</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content hidden px-6 py-6 bg-slate-900/50">
+                        <p class="text-slate-300 mb-4">Food should be mechanically, chemically, and thermally sparing. [span_18](start_span)4-5 times/day[span_18](end_span).</p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-red-900/20 p-3 rounded border border-red-500/30">
+                                <strong class="text-red-400 block mb-1">Exclude:</strong>
+                                [span_19](start_span)<p class="text-xs text-slate-300">Rough cellulose, fried foods, mushrooms, fresh bread, chocolate, soda, gum[span_19](end_span).</p>
+                            </div>
+                             <div class="bg-green-900/20 p-3 rounded border border-green-500/30">
+                                <strong class="text-green-400 block mb-1">Tables:</strong>
+                                [span_20](start_span)<p class="text-xs text-slate-300"><strong>Table 1:</strong> For high secretion (Milk, boiled mash).<br><strong>Table 2:</strong> For low secretion (Rich broths, veggie salads)[span_20](end_span).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-4 text-left font-bold text-lg flex justify-between items-center bg-white/5 hover:bg-white/10 transition">
+                        <span><i class="fa-solid fa-pills mr-3 text-pink-400"></i>Anti-Helicobacter Therapy</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content hidden px-6 py-6 bg-slate-900/50">
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-white font-bold mb-2">1. [span_21](start_span)Threefold Scheme (Normal Secretion)[span_21](end_span)</h4>
+                                <p class="text-sm text-slate-400">De-Nol (Bismuth) + Amoxicillin + Metronidazole. Duration: 2 weeks.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold mb-2">2. [span_22](start_span)Double Scheme (Increased Secretion)[span_22](end_span)</h4>
+                                <p class="text-sm text-slate-400">PPI (Omeprazole) + Antibiotic (Amoxicillin/Clarithromycin). Duration: 2 weeks. *Fewer side effects.*</p>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold mb-2">3. [span_23](start_span)Maastricht Agreement (1996)[span_23](end_span)</h4>
+                                <p class="text-sm text-slate-400">Pylorid + Clarithromycin + Metronidazole. Duration: 7 days.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-4 text-left font-bold text-lg flex justify-between items-center bg-white/5 hover:bg-white/10 transition">
+                        <span><i class="fa-solid fa-syringe mr-3 text-blue-400"></i>Symptomatic & Reparative</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content hidden px-6 py-6 bg-slate-900/50">
+                        <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm">
+                            [span_24](start_span)<li><strong>Antacids:</strong> Almagel, Maalox (1hr after meal)[span_24](end_span).</li>
+                            [span_25](start_span)<li><strong>Antisecretory (H2/PPI):</strong> Ranitidine, Omeprazole[span_25](end_span).</li>
+                            [span_26](start_span)<li><strong>Prokinetics (Reflux):</strong> Motilium, Cerucal[span_26](end_span).</li>
+                            [span_27](start_span)[span_28](start_span)<li><strong>Reparative (Atrophy):</strong> Vitamins B/A/E, Carnitine, Mumie, Propolis[span_27](end_span)[span_28](end_span).</li>
+                            [span_29](start_span)[span_30](start_span)<li><strong>Cytoprotectors (NSAID damage):</strong> Misoprostol, Sucralfate[span_29](end_span)[span_30](end_span).</li>
+                        </ul>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+        <section id="active-recall" class="reveal pt-10">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-extrabold text-white mb-4"><span class="bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-blue-500">Active Recall</span> Zone</h2>
+                <p class="text-slate-400">Test your knowledge. Click the card to flip.</p>
+            </div>
+
+            <div class="max-w-xl mx-auto relative h-80 perspective-1000 group cursor-pointer" onclick="flipCard()">
+                <div id="flashcard-inner" class="relative w-full h-full text-center transition-transform duration-700 transform-style-3d shadow-xl rounded-2xl">
+                    
+                    <div class="absolute w-full h-full backface-hidden glass-card rounded-2xl flex flex-col items-center justify-center p-8 border-2 border-indigo-500/30">
+                        <span class="text-indigo-400 text-sm font-bold uppercase tracking-widest mb-4">Question</span>
+                        <h3 id="card-question" class="text-2xl font-bold text-white">What is the most common etiological factor for CGD in children?</h3>
+                        <p class="mt-8 text-xs text-slate-500">Tap to reveal answer</p>
+                    </div>
+
+                    <div class="absolute w-full h-full backface-hidden rotate-y-180 glass-card rounded-2xl flex flex-col items-center justify-center p-8 border-2 border-pink-500/30 bg-slate-900">
+                        <span class="text-pink-400 text-sm font-bold uppercase tracking-widest mb-4">Answer</span>
+                        <p id="card-answer" class="text-xl text-slate-200">Helicobacter pylori (Hp), accounting for about 85% of cases.</p>
+                        [span_31](start_span)<p class="mt-2 text-sm text-slate-500 citation-ref">[span_31](end_span)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-6 mt-8">
+                <button onclick="prevCard()" class="p-4 rounded-full bg-slate-800 hover:bg-slate-700 text-white transition shadow-lg"><i class="fa-solid fa-arrow-left"></i></button>
+                <div class="flex items-center text-slate-400 font-mono text-sm">
+                    <span id="current-card">1</span> / <span id="total-cards">5</span>
+                </div>
+                <button onclick="nextCard()" class="p-4 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white transition shadow-lg shadow-indigo-500/30"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="glass-card mt-20 py-8 text-center text-slate-500 text-sm">
+        <p>Created for Medical Study | Based on Provided Clinical Text</p>
+    </footer>
+
+    <script>
+        // --- Tab Logic ---
+        function switchTab(tabName) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            // Show selected
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+            document.getElementById('tab-' + tabName).classList.add('block');
+
+            // Reset buttons
+            const btnExo = document.getElementById('btn-exogenic');
+            const btnEndo = document.getElementById('btn-endogenic');
+            
+            if(tabName === 'exogenic') {
+                btnExo.classList.add('text-indigo-400', 'border-indigo-400', 'bg-white/5');
+                btnExo.classList.remove('text-slate-400');
+                btnEndo.classList.remove('text-indigo-400', 'border-indigo-400', 'bg-white/5');
+                btnEndo.classList.add('text-slate-400');
+            } else {
+                btnEndo.classList.add('text-indigo-400', 'border-indigo-400', 'bg-white/5');
+                btnEndo.classList.remove('text-slate-400');
+                btnExo.classList.remove('text-indigo-400', 'border-indigo-400', 'bg-white/5');
+                btnExo.classList.add('text-slate-400');
+            }
+        }
+
+        // --- Accordion Logic ---
+        const accordions = document.querySelectorAll('.accordion-btn');
+        accordions.forEach(acc => {
+            acc.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('.fa-chevron-down');
+                
+                if (content.classList.contains('hidden')) {
+                    content.classList.remove('hidden');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    content.classList.add('hidden');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+
+        // --- Scroll Animation ---
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        reveal(); // Trigger once on load
+
+        // --- Flashcard Data & Logic ---
+        const flashcards = [
+            {
+                q: "What is the most common etiological factor for CGD in children?",
+                [span_32](start_span)a: "Helicobacter pylori (Hp), accounting for about 85% of cases[span_32](end_span)."
+            },
+            {
+                q: "Describe the pain pattern in Ulcer-shaped CGD.",
+                a: "Whining pain on empty stomach, night, or 1.5-2 hours after food. [span_33](start_span)Disappears after eating[span_33](end_span)."
+            },
+            {
+                q: "What distinguishes Autoimmune Gastritis (Type A)?",
+                [span_34](start_span)[span_35](start_span)a: "Antibodies to parietal cells, affects stomach body, leads to atrophy without active inflammation[span_34](end_span)[span_35](end_span)."
+            },
+            {
+                q: "What is the 'Threefold Scheme' for Hp eradication?",
+                [span_36](start_span)a: "Bismuth (De-Nol) + Antibiotic (Amoxicillin) + Metronidazole for 2 weeks[span_36](end_span)."
+            },
+            {
+                q: "What characterizes Reactive (Chemical) Gastritis?",
+                [span_37](start_span)[span_38](start_span)a: "It is Exogenic-Endogenic, often caused by NSAIDs or Duodenal-Gastric Reflux (DGR)[span_37](end_span)[span_38](end_span)."
+            },
+            {
+                q: "What are the endoscopic findings for Ulcer-shaped CGD?",
+                [span_39](start_span)a: "Primary damage to the antral part and duodenal bulb (antroduodenitis) with edema and hyperemia[span_39](end_span)."
+            },
+            {
+                q: "What diet Table is used for Increased Secretion?",
+                [span_40](start_span)a: "Table No. 1 (Milk, boiled mash, no rich broths/sour juices)[span_40](end_span)."
+            }
+        ];
+
+        let currentCardIndex = 0;
+        const cardInner = document.getElementById('flashcard-inner');
+        const cardQ = document.getElementById('card-question');
+        const cardA = document.getElementById('card-answer');
+        const countDisplay = document.getElementById('current-card');
+        const totalDisplay = document.getElementById('total-cards');
+
+        totalDisplay.innerText = flashcards.length;
+
+        function updateCardContent() {
+            // Ensure card is flipped back to front before changing content
+            if (cardInner.classList.contains('rotate-y-180')) {
+                cardInner.classList.remove('rotate-y-180');
+                setTimeout(() => {
+                    setRef();
+                }, 350); // wait for half animation
+            } else {
+                setRef();
+            }
+        }
+
+        function setRef() {
+            cardQ.innerText = flashcards[currentCardIndex].q;
+            cardA.innerText = flashcards[currentCardIndex].a;
+            countDisplay.innerText = currentCardIndex + 1;
+        }
+
+        function flipCard() {
+            cardInner.classList.toggle('rotate-y-180');
+        }
+
+        function nextCard() {
+            if (currentCardIndex < flashcards.length - 1) {
+                currentCardIndex++;
+                updateCardContent();
+            } else {
+                currentCardIndex = 0; // Loop back
+                updateCardContent();
+            }
+        }
+
+        function prevCard() {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                updateCardContent();
+            }
+        }
+    </script>
+</body>
+</html>
